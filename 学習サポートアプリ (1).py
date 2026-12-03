@@ -217,7 +217,7 @@ elif menu=="テスト結果":
             elif score>full_score:
                 st.error("点数が満点を超えています")
             else:
-                new_data=pd.DataFrame([{"ニックネーム":username,"テスト名":test_name,"教科":subject,"点数":score,"満点":full_score,"評価割合"weight,"日付":test_date.strftime("%Y-%m-%d")}])
+                new_data=pd.DataFrame([{"ニックネーム":username,"テスト名":test_name,"教科":subject,"点数":score,"満点":full_score,"評価割合":weight,"日付":test_date.strftime("%Y-%m-%d")}])
                 tests=pd.concat([tests,new_data],ignore_index=True)
                 tests.to_csv(test_file,index=False,encoding="utf-8-sig")
                 st.success("テスト結果を追加しました。")
@@ -283,8 +283,33 @@ elif menu=="成績分析":
     weighted_df=pd.DataFrame(weighted_results)
     st.subheader("反映した教科別成績")
     st.dataframe(weighted_df,use_container_width=True)
-            
 
+    st.subheader("前期・後期の成績評価")
+    if "前期割合" not in analysis.columns:
+        analysis["前期割合"]=50
+
+    if "後期割合"not in analysis.columns:
+        analysis["後期割合"]=50
+    subjects=analysis["教科"].dropna().unique().tolist()
+    selected_subject=st.selectbox("教科を選択",subjects,key="evaluation_subject")
+    col1,col2=st.columns(2)
+    with col1:
+        first_weight=st.number_input("前期の割合(%)",min_value=0,max_value=100,value=50,key="first_weght")
+    with col2:
+        second_weight=st.number_input("後期の割合(%)",min_valu=0,max_value=100,value=50,key="second_weight")
+
+    subject_data=analysis[analysis["教科"]==selected_subject].copy
+    subject_data["期間"]=subject_data["テスト名"].apply(lamda x:"前期" if "1学期" in str(x) else "後期" if "2学期" in str(x) or "学年末" in str(x) else "その他")
+    subject_data["得点率"]=(subject_data["点数"]/subject_data["満点"]*100)
+    first_data=subject_data[subject_data["期間"]=="前期"]
+    second_data=subject_data[subject_data["期間"]=="後期"]
+    if len(first_data)>0 and len(second_data)>0:
+        first_average=first_data["得点率"].mean()
+        second_average=second_data["得点率"].mean()
+        first_result=first_average*first_weight/100
+        second_result=second_average*second_weight/100
+
+    
     st.subheader("教科別分析")
     subjects=analysis["教科"].dropna().unique().tolist()
     selected_sub=st.selectbox("教科を選択",subjects)
