@@ -316,7 +316,7 @@ elif menu=="成績分析":
         st.metric("後期テスト平均",f"{second_average:.1f}点")
         st.write(f"{second_average:.1f}×{second_weight}%"f"={second_result:.1f}点")
         st.divider()
-        st.metric(f"{selected_subject}"の年間成績,f"{annual_result:.1f}点/100点")
+        st.metric(f"{selected_subject}の年間成績",f"{annual_result:.1f}点/100点")
     else:
         st.warning("前期と後期の両方のテスト結果を入力してください")
 
