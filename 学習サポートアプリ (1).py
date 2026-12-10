@@ -199,7 +199,7 @@ elif menu=="テスト結果":
     with st.form("test_form"):
         col1,col2=st.columns(2)
         with col1:
-            test_name=test_names = [ "1学期中間テスト","1学期期末テスト","2学期中間テスト","2学期期末テスト","学年末テスト","その他"]
+            test_name=test_names = [ "前期中間テスト","前期期末テスト","後期中間テスト","後期期末テスト"]
             test_name = st.selectbox("テスト名",test_names)
             if test_name == "その他":
                 test_name = st.text_input("テスト名を入力してください")
@@ -296,7 +296,7 @@ elif menu=="成績分析":
     with col1:
         first_weight=st.number_input("前期の割合(%)",min_value=0,max_value=100,value=50,key="first_weght")
     with col2:
-        second_weight=st.number_input("後期の割合(%)",min_valu=0,max_value=100,value=50,key="second_weight")
+        second_weight=st.number_input("後期の割合(%)",min_value=0,max_value=100,value=50,key="second_weight")
 
     subject_data=analysis[analysis["教科"]==selected_subject].copy
     subject_data["期間"]=subject_data["テスト名"].apply(lambda x:"前期" if "1学期" in str(x) else "後期" if "2学期" in str(x) or "学年末" in str(x) else "その他")
@@ -310,13 +310,13 @@ elif menu=="成績分析":
         second_result=second_average*second_weight/100
         annual_result=first_result+second_result
         st.write("### 前期")
-        st.metric("前期テスト平均",f"{first_average:.1f}点")
-        st.write(f"{first_average:.1f}×{first_weight}%"f"={first_result:.1f}点")
+        st.metric("平均",f"{first_average:.1f}点")
+        st.write(f"試験評価：{first_result:.1f}")
         st.write("### 後期")
-        st.metric("後期テスト平均",f"{second_average:.1f}点")
-        st.write(f"{second_average:.1f}×{second_weight}%"f"={second_result:.1f}点")
+        st.metric("平均",f"{second_average:.1f}点")
+        st.write(f"試験評価：{second_result:.1f}点")
         st.divider()
-        st.metric(f"{selected_subject}の年間成績",f"{annual_result:.1f}点/100点")
+        st.metric(f"{selected_subject}の合計成績",f"{annual_result:.1f}点/100点")
     else:
         st.warning("前期と後期の両方のテスト結果を入力してください")
 
