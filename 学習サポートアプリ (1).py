@@ -308,6 +308,17 @@ elif menu=="成績分析":
         second_average=second_data["得点率"].mean()
         first_result=first_average*first_weight/100
         second_result=second_average*second_weight/100
+        annual_result=first_result+second_result
+        st.write("### 前期")
+        st.metric("前期テスト平均",f"{first_average:.1f}点")
+        st.write(f"{first_average:.1f}×{first_weight}%"f"={first_result:.1f}点")
+        st.write("### 後期")
+        st.metric("後期テスト平均",f"{second_average:.1f}点")
+        st.write(f"{second_average:.1f}×{second_weight}%"f"={second_result:.1f}点")
+        st.divider()
+        st.metric(f"{selected_subject}"の年間成績,f"{annual_result:.1f}点/100点")
+    else:
+        st.warning("前期と後期の両方のテスト結果を入力してください")
 
     
     st.subheader("教科別分析")
