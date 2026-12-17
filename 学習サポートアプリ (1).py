@@ -290,18 +290,11 @@ elif menu=="成績分析":
                 else:
                     st.info("前回と同じ点数です")
 
-    if "前期割合" not in analysis.columns:
-        analysis["前期割合"]=50
-
-    if "後期割合"not in analysis.columns:
-        analysis["後期割合"]=50
-    subjects=analysis["教科"].dropna().unique().tolist()
-    selected_subject=st.selectbox("教科を選択",subjects,key="evaluation_subject")
     col1,col2=st.columns(2)
     with col1:
-        first_weight=st.number_input("前期の割合(%)",min_value=0,max_value=100,value=50,key="first_weght")
+        first_weight=st.number_input("前期の割合(%)",min_value=0,max_value=100,value=50,step=10,key="first_weght")
     with col2:
-        second_weight=st.number_input("後期の割合(%)",min_value=0,max_value=100,value=50,key="second_weight")
+        second_weight=st.number_input("後期の割合(%)",min_value=0,max_value=100,value=50,step=10,key="second_weight")
 
     subject_data=analysis[analysis["教科"]==selected_subject].copy()
     subject_data["期間"]=subject_data["テスト名"].astype(str).apply(lambda x:"前期" if "前期" in x else "後期" if "後期" in x else"その他")
