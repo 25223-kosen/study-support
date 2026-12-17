@@ -273,17 +273,22 @@ elif menu=="成績分析":
     
     st.subheader("教科別分析")
     subjects=analysis["教科"].dropna().unique().tolist()
-    selected_sub=st.selectbox("教科を選択",subjects)
-    subject_data=analysis[analysis["教科"]==selected_sub]
-    weighted_results=[]
-    for subject,group in analysis.groupby("教科"):
-        total_weight=group["評価割合"].sum()
-        if total_weight==100:
-            weighted_score=(group["得点率"]*group["評価割合"]/100).sum()
-            weighted_results.append({"教科":subject,"割合合計(％)":total_weight,"反映した成績":round(weighted_score,1)})
-        else:
-            weighted_results.append({"教科": subject,"割合合計（％）": total_weight,"反映した成績": None})
-    weighted_df=pd.DataFrame(weighted_results)
+    if len(subjects)>0:
+        selected_subject=st.selectbox("教科を選択",subjects,key="selected_subject")
+        subject_data=analysis[analysis["教科"]==selected_subject].copy()
+        if len(subject_data)>0:
+            avg=subject_data["点数"].mean()
+            st.write(f"**{selected_subject}の平均点:{avg:.1f}点**")
+            if len(subject_data)>=2:
+                first=subject_data.iloc[0]["点数"]
+                latest=subject_data.iloc[-1]["点数"]
+                difference=latest-first
+                if difference>0:
+                    st.success(f"前回から{difference:.1f}点上がっています。")
+                elif difference<0:
+                    st.warning(f"前回から{abs(difference):.1f}点下がっています。")
+                else:
+                    st.info("前回と同じ点数です")
 
     if "前期割合" not in analysis.columns:
         analysis["前期割合"]=50
@@ -320,17 +325,3 @@ elif menu=="成績分析":
     else:
         st.warning("前期と後期の両方のテスト結果を入力してください")
     
-    if len(subject_data)>0:
-        avg=subject_data["点数"].mean()
-        st.write(f"**{selected_sub}の平均点："f"{avg:.1f}")
-        if len(subject_data)>=2:
-            first=subject_data.iloc[0]["点数"]
-            latest=subject_data.iloc[-1]["点数"]
-            difference=latest-first
-            if difference>0:
-                st.success(f"前回から{difference:.1f}点上がっています。")
-            elif difference<0:
-                st.warning(f"前回から{abs(difference):.1f}点下がっています。")
-            else:
-                st.info("前回と同じ点数です")
-
