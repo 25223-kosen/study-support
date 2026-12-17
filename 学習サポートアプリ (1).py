@@ -270,8 +270,11 @@ elif menu=="成績分析":
     analysis=analysis.sort_values("日付")
     fig2=px.line(analysis,x="日付",y="点数",color="教科",markers=True,title="テストの点数の推移")
     st.plotly_chart(fig2,use_container_width=True)
-
-    st.subheader("試験評価")
+    
+    st.subheader("教科別分析")
+    subjects=analysis["教科"].dropna().unique().tolist()
+    selected_sub=st.selectbox("教科を選択",subjects)
+    subject_data=analysis[analysis["教科"]==selected_sub]
     weighted_results=[]
     for subject,group in analysis.groupby("教科"):
         total_weight=group["評価割合"].sum()
@@ -281,10 +284,7 @@ elif menu=="成績分析":
         else:
             weighted_results.append({"教科": subject,"割合合計（％）": total_weight,"反映した成績": None})
     weighted_df=pd.DataFrame(weighted_results)
-    st.subheader("反映した教科別成績")
-    st.dataframe(weighted_df,use_container_width=True)
 
-    st.subheader("前期・後期の成績評価")
     if "前期割合" not in analysis.columns:
         analysis["前期割合"]=50
 
@@ -319,12 +319,7 @@ elif menu=="成績分析":
         st.metric(f"{selected_subject}の合計成績",f"{annual_result:.1f}点/100点")
     else:
         st.warning("前期と後期の両方のテスト結果を入力してください")
-
     
-    st.subheader("教科別分析")
-    subjects=analysis["教科"].dropna().unique().tolist()
-    selected_sub=st.selectbox("教科を選択",subjects)
-    subject_data=analysis[analysis["教科"]==selected_sub]
     if len(subject_data)>0:
         avg=subject_data["点数"].mean()
         st.write(f"**{selected_sub}の平均点："f"{avg:.1f}")
