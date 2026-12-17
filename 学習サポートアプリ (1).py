@@ -199,7 +199,7 @@ elif menu=="テスト結果":
     with st.form("test_form"):
         col1,col2=st.columns(2)
         with col1:
-            test_name=test_names = [ "前期中間テスト","前期期末テスト","後期中間テスト","後期期末テスト"]
+            test_name=test_names = [ "前期中間テスト","前期期末テスト","後期中間テスト","後期期末テスト","その他"]
             test_name = st.selectbox("テスト名",test_names)
             if test_name == "その他":
                 test_name = st.text_input("テスト名を入力してください")
