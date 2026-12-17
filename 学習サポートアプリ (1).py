@@ -298,7 +298,7 @@ elif menu=="成績分析":
     with col2:
         second_weight=st.number_input("後期の割合(%)",min_value=0,max_value=100,value=50,key="second_weight")
 
-    subject_data=analysis[analysis["教科"]==selected_subject].copy
+    subject_data=analysis[analysis["教科"]==selected_subject].copy()
     subject_data["期間"]=subject_data["テスト名"].astype(str).apply(lambda x:"前期" if "前期" in x else "後期" if "後期" in x else"その他")
     subject_data["得点率"]=(subject_data["点数"]/subject_data["満点"]*100)
     first_data=subject_data[subject_data["期間"]=="前期"]
