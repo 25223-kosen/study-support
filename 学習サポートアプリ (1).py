@@ -291,7 +291,7 @@ elif menu=="成績分析":
                     st.info("前回と同じ点数です")
 
     col1=st.columns(1)
-    with col1:
+    with col1[0]:
         first_weight=st.number_input("試験評価割合(%)",min_value=0,max_value=100,value=50,step=10,key="first_weght")
 
     subject_data=analysis[analysis["教科"]==selected_subject].copy()
