@@ -303,10 +303,9 @@ elif menu=="成績分析":
     second_data=subject_data[subject_data["期間"]=="後期"]
     if len(first_data)>0 and len(second_data)>0:
         first_average=first_data["得点率"].mean()
-        second_average=second_data["得点率"].mean()
         first_result=first_average*first_weight/100
-        second_result=second_average*second_weight/100
-        annual_result=((first_average+second_average)/2)*weight/100
+        second_result=second_average*first_weight/100
+        annual_result=((first_average+second_average)/2)*first_result/100
         st.write("### 前期")
         st.metric("平均",f"{first_average:.1f}点")
         st.write(f"試験評価：{first_result:.1f}")
