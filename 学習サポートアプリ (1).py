@@ -306,7 +306,7 @@ elif menu=="成績分析":
         second_average=second_data["得点率"].mean()
         first_result=first_average*first_weight/100
         second_result=second_average*second_weight/100
-        annual_result=((first_average+second_average)/2)/100
+        annual_result=((first_average+second_average)/2)*first_weight/100
         st.write("### 前期")
         st.metric("平均",f"{first_average:.1f}点")
         st.write(f"試験評価：{first_result:.1f}")
