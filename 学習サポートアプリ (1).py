@@ -290,11 +290,8 @@ elif menu=="成績分析":
                 else:
                     st.info("前回と同じ点数です")
 
-    col1,col2=st.columns(2)
-    with col1:
-        first_weight=st.number_input("前期の割合(%)",min_value=0,max_value=100,value=50,step=10,key="first_weght")
-    with col2:
-        second_weight=st.number_input("後期の割合(%)",min_value=0,max_value=100,value=50,step=10,key="second_weight")
+    col1=st.columns(1)
+        first_weight=st.number_input("試験評価割合(%)",min_value=0,max_value=100,value=50,step=10,key="first_weght")
 
     subject_data=analysis[analysis["教科"]==selected_subject].copy()
     subject_data["期間"]=subject_data["テスト名"].astype(str).apply(lambda x:"前期" if "前期" in x else "後期" if "後期" in x else"その他")
@@ -303,6 +300,7 @@ elif menu=="成績分析":
     second_data=subject_data[subject_data["期間"]=="後期"]
     if len(first_data)>0 and len(second_data)>0:
         first_average=first_data["得点率"].mean()
+        second_average=second_data["得点率"].mean()
         first_result=first_average*first_weight/100
         second_result=second_average*first_weight/100
         annual_result=((first_average+second_average)/2)*first_result/100
